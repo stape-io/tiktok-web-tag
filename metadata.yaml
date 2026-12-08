@@ -1,6 +1,8 @@
 homepage: 'https://stape.io/'
 documentation: 'https://github.com/stape-io/tiktok-web-tag'
 versions:
+  - sha: 44cca82ff5d00354d3738a0ab6d0026983221404
+    changeNotes: Call gtmOnSuccess or gtmOnFailure exactly once.
   - sha: 663e44723884639c4c7625abc4f00799a7d45500
     changeNotes: Added other data layer event names to automapping in Inherit from DataLayer.
   - sha: 285b623469173a25d6b5506bdf49c7d530e8f005
