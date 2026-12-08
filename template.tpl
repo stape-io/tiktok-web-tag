@@ -699,14 +699,18 @@ const setInWindow = require('setInWindow');
 const sha256 = require('sha256');
 const templateStorage = require('templateStorage');
 
-// Call-once methods.
-let gtmOnSuccess = () => {
-  gtmOnSuccess = () => {};
+// Call-once methods. They share one flag, so only the first call of either one reaches GTM.
+let isTagExecutionFinished = false;
+
+const gtmOnSuccess = () => {
+  if (isTagExecutionFinished) return;
+  isTagExecutionFinished = true;
   return data.gtmOnSuccess();
 };
 
-let gtmOnFailure = () => {
-  gtmOnFailure = () => {};
+const gtmOnFailure = () => {
+  if (isTagExecutionFinished) return;
+  isTagExecutionFinished = true;
   return data.gtmOnFailure();
 };
 
@@ -2885,6 +2889,9 @@ setup: "const JSON = require('JSON');\nconst Object = require('Object');\nconst 
 
 
 ___NOTES___
+
+2026-12-08 - Change Notes:
+  - Make gtmOnSuccess and gtmOnFailure share one flag, so only the first call of either one reaches GTM. Tag behavior does not change: script loads already report through a per-execution tracker, and this guards against a later change calling both for the same execution
 
 2026-08-13 - Change Notes:
   - Add other data layer event names to automapping in "Inherit from DataLayer". Review your tag setup if you use this option in the Event Name Setup Method field.
