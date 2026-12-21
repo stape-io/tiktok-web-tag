@@ -213,7 +213,7 @@ ___TEMPLATE_PARAMETERS___
             "checkboxText": "Use data only from the most recent Data Layer event where the data can be found (ignore recursive merges)",
             "simpleValueType": true,
             "help": "If enabled, the tag will take data only from the most recent Data Layer event where the data can be found. \n\u003cbr/\u003e\u003cbr/\u003e\nIn other words, the tag will ignore recursive merges for Data Layer variables and take only the most recent value of the data. \u003ca href\u003d\"https://www.simoahava.com/gtm-tips/data-layer-variable-versions-explained/\"\u003eLearn more\u003c/a\u003e.",
-            "defaultValue": false,
+            "defaultValue": true,
             "enablingConditions": [
               {
                 "paramName": "enableDataLayerMapping",
@@ -2889,6 +2889,9 @@ setup: "const JSON = require('JSON');\nconst Object = require('Object');\nconst 
 
 
 ___NOTES___
+
+2026-12-14 - Change Notes:
+  - Enable "Use data only from the most recent Data Layer event where the data can be found (ignore recursive merges)" by default on new tags, so e-commerce data merged from an earlier push is not read by later events. Existing tags keep their saved value
 
 2026-12-08 - Change Notes:
   - Make gtmOnSuccess and gtmOnFailure share one flag, so only the first call of either one reaches GTM. Tag behavior does not change: script loads already report through a per-execution tracker, and this guards against a later change calling both for the same execution

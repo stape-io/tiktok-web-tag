@@ -1,6 +1,8 @@
 homepage: 'https://stape.io/'
 documentation: 'https://github.com/stape-io/tiktok-web-tag'
 versions:
+  - sha: f341f9e43bc1ff408b684607d835cb9d73b6ddf9
+    changeNotes: Ignore recursive Data Layer merges by default on new tags.
   - sha: 44cca82ff5d00354d3738a0ab6d0026983221404
     changeNotes: Call gtmOnSuccess or gtmOnFailure exactly once.
   - sha: 663e44723884639c4c7625abc4f00799a7d45500
